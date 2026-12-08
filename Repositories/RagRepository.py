@@ -29,7 +29,8 @@ class RagRepository:
         self.db.add_all(chunks)
         self.db.commit()
         return len(chunks)
-
+        
+#consultas sql para buscar la infirmacion
     def search(
         self,
         query_embedding: list[float],

@@ -11,7 +11,7 @@ from Services.Impl.RagService import RagService
 
 router = APIRouter(prefix="/rag", tags=["RAG"])
 
-
+#Conexion de el agente con la base de datos
 def get_rag_service(db: Session = Depends(get_db_session)) -> IRagService:
     return RagService(repository=RagRepository(db))
 
