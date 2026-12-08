@@ -10,6 +10,7 @@ from Models.id_types import IdType
 from Models.leads import LeadDTO
 from Models.num_prefix import NumPrefix
 from Models.property_sold import PropertySoldCreateSchema, PropertySoldDTO, PropertySoldResponseSchema
+from Models.rag import RagChunkDTO
 from Models.real_estate import RealEstateDTO
 from Models.users import UserDTO
 from Models.users_login import UserLoginDTO
@@ -28,6 +29,7 @@ __all__ = [
     "PropertySoldCreateSchema",
     "PropertySoldDTO",
     "PropertySoldResponseSchema",
+    "RagChunkDTO",
     "RealEstateDTO",
     "UserDTO",
     "UserLoginDTO",

@@ -11,10 +11,26 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+if DATABASE_URL and DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
+
 engine = create_engine(
     DATABASE_URL,
-    echo=True,
-    connect_args={"options": "-c search_path=public"} if DATABASE_URL and DATABASE_URL.startswith("postgresql") else {},
+    echo=False,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    connect_args=(
+        {
+            "options": "-c search_path=public,extensions",
+            "connect_timeout": 15,
+            "keepalives": 1,
+            "keepalives_idle": 30,
+            "keepalives_interval": 10,
+            "keepalives_count": 5,
+        }
+        if DATABASE_URL and DATABASE_URL.startswith("postgresql")
+        else {}
+    ),
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -65,6 +81,13 @@ def get_db():
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=str(orig or exc),
         ) from exc
+    finally:
+        db.close()
+
+def get_db_session():
+    db = SessionLocal()
+    try:
+        yield db
     finally:
         db.close()
 
