@@ -3,7 +3,6 @@ from fastapi.responses import JSONResponse
 from Utils.HttpResponses.http_response import success_response
 from Models.users import UserDTO
 
-
 class UserHttpResponses:
     @staticmethod
     def success_created(userDTO: UserDTO) -> JSONResponse:

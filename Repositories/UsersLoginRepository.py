@@ -1,18 +1,32 @@
 from typing import Any
+<<<<<<< HEAD
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from Models.users_login import UserLoginDTO
 
+=======
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from Models.users_login import UserLoginDTO
+
+
+>>>>>>> eeec619c5fe8226ecd982137003750e8956342f6
 class UsersLoginRepository:
     def __init__(self, db: Session):
         self.db = db
 
     def get_by_id(self, login_id: int) -> UserLoginDTO | None:
+<<<<<<< HEAD
         """Obtiene un registro de login por su ID utilizando la sintaxis de SQLAlchemy 2.0."""
+=======
+>>>>>>> eeec619c5fe8226ecd982137003750e8956342f6
         statement = select(UserLoginDTO).where(UserLoginDTO.id == login_id)
         return self.db.execute(statement).scalar_one_or_none()
 
     def get_by_user_id(self, user_id: int) -> UserLoginDTO | None:
+<<<<<<< HEAD
         """Obtiene un registro de login por el ID de usuario."""
         statement = select(UserLoginDTO).where(UserLoginDTO.user_id == user_id)
         return self.db.execute(statement).scalar_one_or_none()
@@ -47,6 +61,32 @@ class UsersLoginRepository:
         db_login = self.get_by_id(login_id)
         if db_login:
             data = loginDTO if isinstance(loginDTO, dict) else {k: v for k, v in loginDTO.__dict__.items() if not k.startswith('_')}
+=======
+        statement = select(UserLoginDTO).where(UserLoginDTO.user_id == user_id)
+        return self.db.execute(statement).scalar_one_or_none()
+
+    def get_by_external_id(self, external_id: str) -> UserLoginDTO | None:
+        statement = select(UserLoginDTO).where(UserLoginDTO.external_id == external_id)
+        return self.db.execute(statement).scalar_one_or_none()
+
+    def get_all(self, skip: int = 0, limit: int = 100) -> list[UserLoginDTO]:
+        statement = select(UserLoginDTO).offset(skip).limit(limit)
+        return list(self.db.execute(statement).scalars().all())
+
+    def create(self, login_dto: UserLoginDTO) -> UserLoginDTO:
+        self.db.add(login_dto)
+        self.db.commit()
+        self.db.refresh(login_dto)
+        return login_dto
+
+    def update(self, login_id: int, login_dto: UserLoginDTO | dict[str, Any]) -> UserLoginDTO | None:
+        db_login = self.get_by_id(login_id)
+        if db_login:
+            if isinstance(login_dto, dict):
+                data = login_dto
+            else:
+                data = {k: v for k, v in login_dto.__dict__.items() if not k.startswith("_")}
+>>>>>>> eeec619c5fe8226ecd982137003750e8956342f6
             for key, value in data.items():
                 if value is not None and hasattr(db_login, key):
                     setattr(db_login, key, value)
@@ -55,7 +95,10 @@ class UsersLoginRepository:
         return db_login
 
     def delete(self, login_id: int) -> bool:
+<<<<<<< HEAD
         """Elimina un registro de login por su ID."""
+=======
+>>>>>>> eeec619c5fe8226ecd982137003750e8956342f6
         db_login = self.get_by_id(login_id)
         if db_login:
             self.db.delete(db_login)

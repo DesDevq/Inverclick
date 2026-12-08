@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 #aqui se crean los endpoints
 
+=======
+>>>>>>> eeec619c5fe8226ecd982137003750e8956342f6
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
@@ -11,7 +14,11 @@ from Services.Impl.RagService import RagService
 
 router = APIRouter(prefix="/rag", tags=["RAG"])
 
+<<<<<<< HEAD
 #Conexion de el agente con la base de datos
+=======
+
+>>>>>>> eeec619c5fe8226ecd982137003750e8956342f6
 def get_rag_service(db: Session = Depends(get_db_session)) -> IRagService:
     return RagService(repository=RagRepository(db))
 
